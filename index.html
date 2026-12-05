@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,15 +127,31 @@ position:absolute;bottom:9px;left:12%;right:12%;height:4px;border-radius:50%;
 background:#ff344e;box-shadow:0 0 12px #ff344e,0 0 35px #e00020;opacity:.8;
 }
 
-/* LARGE KICK COUNTDOWN PANEL */
+/* KICK COUNTDOWN — FIXED 720 × 250 */
 .kick-launch{
-width:100%;
+width:min(720px,100%);
+height:250px;
+min-height:250px;
+max-height:250px;
 margin:0 auto 58px;
-padding:clamp(28px,4vw,48px);
+padding:12px 17px;
 position:relative;
 overflow:hidden;
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+grid-template-rows:25px 17px 38px minmax(0,1fr) 20px 30px;
+grid-template-areas:
+"top top"
+"eyebrow countdown"
+"heading countdown"
+"description countdown"
+"date follow"
+"note action";
+column-gap:16px;
+row-gap:3px;
+align-items:center;
 text-align:left;
-border-radius:30px;
+border-radius:23px;
 background:
 radial-gradient(ellipse at 5% 0%,rgba(224,0,32,.18),transparent 55%),
 linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 70%);
@@ -148,90 +165,114 @@ content:"";position:absolute;top:0;left:3%;right:3%;height:1px;
 background:linear-gradient(90deg,transparent,#ffffff55,transparent);
 }
 .kick-topline{
-display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:24px;
+grid-area:top;
+display:flex;align-items:center;gap:9px;
+min-width:0;margin:0;
 }
 .kick-icon{
-width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;
-border-radius:9px;background:#53e58b;color:#07100a;
-font:900 1rem "Archivo Black",sans-serif;
+width:27px;height:27px;display:grid;place-items:center;flex-shrink:0;
+border-radius:7px;background:#53e58b;color:#07100a;
+font:900 .8rem "Archivo Black",sans-serif;
 }
 .kick-top-label{
-color:#bcbcc4;font-size:clamp(.85rem,2vw,1.15rem);
+color:#bcbcc4;font-size:.72rem;
 font-weight:700;letter-spacing:.015em;
 }
 .kick-top-label strong{color:#fff}
 .kick-eyebrow{
-color:#ff7182;font-size:clamp(.75rem,1.5vw,.95rem);
-font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;
+grid-area:eyebrow;
+align-self:end;
+color:#ff7182;font-size:.59rem;
+font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0;
 }
 .kick-heading{
+grid-area:heading;
+align-self:center;
 font-family:Manrope,sans-serif;
-font-size:clamp(2rem,5.2vw,4rem);
+font-size:1.28rem;
 font-weight:900;letter-spacing:-.055em;line-height:1.08;
-color:#fff;margin-bottom:12px;
+color:#fff;margin:0;
 }
 .kick-description{
-color:#c1c1c8;font-size:clamp(.95rem,2vw,1.2rem);
-line-height:1.65;margin-bottom:25px;max-width:900px;
+grid-area:description;
+align-self:start;
+color:#c1c1c8;font-size:.67rem;
+line-height:1.45;margin:0;max-width:320px;
 }
 .kick-countdown{
+grid-area:countdown;
 display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-gap:12px;margin:25px 0 22px;
+gap:5px;margin:0;min-width:0;
 }
 .kick-time{
-min-width:0;padding:clamp(15px,2.5vw,25px) 8px;
-border-radius:17px;background:rgba(0,0,0,.34);
+min-width:0;padding:10px 3px;
+border-radius:11px;background:rgba(0,0,0,.34);
 border:1px solid rgba(255,255,255,.17);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
 text-align:center;
 }
 .kick-number{
 display:block;font-family:"Archivo Black",Manrope,sans-serif;
-font-size:clamp(2rem,6vw,4.4rem);font-weight:400;
+font-size:1.45rem;font-weight:400;
 line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;
 letter-spacing:-.04em;
 }
 .kick-unit{
-display:block;color:#bcbcc4;font-size:clamp(.65rem,1.2vw,.85rem);
-font-weight:900;letter-spacing:.16em;margin-top:12px;
+display:block;color:#bcbcc4;font-size:.48rem;
+font-weight:900;letter-spacing:.06em;margin-top:6px;
 }
 .kick-date{
-color:#ff7182;font-size:clamp(.85rem,1.8vw,1.1rem);
-font-weight:900;letter-spacing:.12em;margin:22px 0;
+grid-area:date;
+color:#ff7182;font-size:.61rem;
+font-weight:900;letter-spacing:.07em;margin:0;
+white-space:nowrap;
 }
 .kick-live-message{
 display:none;color:#fff;font-weight:900;
-font-size:clamp(1.7rem,4vw,3rem);margin:22px 0;
+font-size:1.35rem;margin:0;
 }
-.kick-live-message.active{display:block}
+.kick-live-message.active{
+display:flex;grid-area:countdown;
+align-items:center;justify-content:center;text-align:center;
+}
 .kick-follow-row{
-display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:22px;
+grid-area:follow;
+display:flex;align-items:center;justify-content:flex-end;
+gap:7px;flex-wrap:nowrap;margin:0;min-width:0;
 }
 .kick-follow-label{
-color:#e8e8eb;font-size:clamp(.85rem,1.8vw,1.05rem);
-font-weight:900;letter-spacing:.12em;
+color:#e8e8eb;font-size:.55rem;
+font-weight:900;letter-spacing:.06em;white-space:nowrap;
 }
 .kick-username{
 display:inline-block;color:#53e58b;
 font-family:"Archivo Black",sans-serif;
-font-size:clamp(2rem,5vw,3.6rem);
-font-weight:400;letter-spacing:-.035em;line-height:1.1;
-text-shadow:none;
+font-size:1.12rem;font-weight:400;
+letter-spacing:-.035em;line-height:1.1;
+text-shadow:none;white-space:nowrap;
 transition:transform .2s;
 }
-.kick-username:hover{transform:translateX(5px)}
+.kick-username:hover{transform:translateX(3px)}
+.kick-follow-action{
+grid-area:action;
+display:flex;align-items:center;justify-content:flex-end;
+margin:0;
+}
 .kick-follow{
-display:inline-flex;justify-content:center;align-items:center;gap:9px;
-padding:15px 27px;border-radius:999px;color:#fff;
+display:inline-flex;justify-content:center;align-items:center;gap:7px;
+padding:7px 17px;border-radius:999px;color:#fff;
 background:linear-gradient(135deg,#ff304b,#b90020);
 border:1px solid rgba(255,255,255,.2);
 box-shadow:inset 0 1px 0 #ffffff44,0 9px 28px #e0002033;
-font-size:.9rem;font-weight:900;transition:.25s;
+font-size:.68rem;font-weight:900;transition:.25s;
+white-space:nowrap;
 }
-.kick-follow:hover{transform:translateY(-3px)}
+.kick-follow:hover{transform:translateY(-2px)}
 .kick-follow-note{
-color:#bcbcc4;font-size:clamp(.85rem,1.7vw,1rem);
-margin-top:17px;font-weight:600;
+grid-area:note;
+color:#bcbcc4;font-size:.53rem;
+margin:0;font-weight:600;line-height:1.2;
+white-space:nowrap;
 }
 
 /* HERO CONTENT */
@@ -438,7 +479,6 @@ footer{background:#050507;border-top:1px solid var(--line);padding:42px 0 23px}
 .community-panel{align-items:flex-start;flex-direction:column}
 .footer-top{display:grid;grid-template-columns:1fr 1fr}
 .footer-brand{grid-column:1/-1}
-.kick-launch{padding:30px 24px}
 }
 @media(max-width:500px){
 .container{width:calc(100% - 26px)}
@@ -466,23 +506,54 @@ h1{font-size:clamp(2.8rem,12vw,4.5rem)}
 .footer-bottom p+p{margin-top:10px}
 .student-review{width:260px;flex-basis:260px;min-height:225px;padding:17px}
 .review-track{animation-duration:90s}
-.kick-launch{padding:24px 16px;margin-bottom:42px;border-radius:22px}
-.kick-topline{gap:10px;margin-bottom:19px}
-.kick-icon{width:35px;height:35px}
-.kick-countdown{gap:6px;margin:20px 0}
-.kick-time{padding:15px 3px;border-radius:12px}
-.kick-number{font-size:clamp(1.65rem,8vw,2.5rem)}
-.kick-unit{font-size:.49rem;letter-spacing:.06em;margin-top:9px}
-.kick-heading{font-size:clamp(1.8rem,8vw,2.6rem)}
-.kick-username{font-size:clamp(1.9rem,9vw,2.8rem)}
-.kick-follow{width:100%}
-.kick-follow-row{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
 .review-track{animation:none!important}
 .review-marquee{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
+}
+
+/* KICK PANEL MOBILE ADJUSTMENT */
+@media(max-width:600px){
+.kick-launch{
+width:100%;
+height:250px;
+min-height:250px;
+max-height:250px;
+padding:11px 10px;
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+grid-template-rows:24px 15px 35px minmax(0,1fr) 19px 28px;
+column-gap:7px;
+row-gap:3px;
+border-radius:17px;
+}
+.kick-topline{gap:7px}
+.kick-icon{width:24px;height:24px;font-size:.7rem}
+.kick-top-label{font-size:.57rem;letter-spacing:0}
+.kick-eyebrow{font-size:.48rem;letter-spacing:.09em}
+.kick-heading{font-size:1rem;line-height:1.1}
+.kick-description{font-size:.54rem;line-height:1.35}
+.kick-countdown{gap:3px}
+.kick-time{padding:8px 1px;border-radius:8px}
+.kick-number{font-size:clamp(.95rem,4.4vw,1.35rem)}
+.kick-unit{font-size:.37rem;letter-spacing:0;margin-top:5px}
+.kick-date{font-size:.46rem;letter-spacing:.025em;white-space:normal;line-height:1.2}
+.kick-follow-row{gap:4px}
+.kick-follow-label{font-size:.42rem;letter-spacing:0}
+.kick-username{font-size:clamp(.8rem,4vw,1.05rem)}
+.kick-follow{font-size:.54rem;padding:7px 10px}
+.kick-follow-note{font-size:.42rem;white-space:normal;line-height:1.15}
+.kick-live-message{font-size:1rem;padding:5px}
+}
+@media(max-width:360px){
+.kick-launch{padding:9px 7px;column-gap:5px}
+.kick-heading{font-size:.88rem}
+.kick-top-label{font-size:.51rem}
+.kick-number{font-size:.9rem}
+.kick-follow-label{display:none}
+.kick-username{font-size:.85rem}
+.kick-date{font-size:.42rem}
 }
 </style>
 </head>
@@ -555,7 +626,7 @@ h1{font-size:clamp(2.8rem,12vw,4.5rem)}
 </div>
 </div>
 
-<!-- LARGE KICK COUNTDOWN -->
+<!-- KICK COUNTDOWN -->
 <div class="kick-launch reveal">
 
 <div class="kick-topline">
@@ -599,11 +670,11 @@ We're bringing the markets to you. Join us for live trading streams, market disc
 <a class="kick-username" href="https://kick.com/troy_nasdaq" target="_blank" rel="noopener noreferrer">Troy_nasdaq</a>
 </div>
 
-<div style="margin-top:20px">
+<div class="kick-follow-action">
 <a class="kick-follow" href="https://kick.com/troy_nasdaq" target="_blank" rel="noopener noreferrer">FOLLOW ON KICK ↗</a>
 </div>
 
-<p class="kick-follow-note">Make sure you follow us — never miss a stream, market update or live session.</p>
+<p class="kick-follow-note">Follow us — never miss a stream, market update or live session.</p>
 
 </div>
 
@@ -990,7 +1061,7 @@ const studentReviews = [
 ["Mbali","I like the balance between pattern study, patience and risk awareness.",5]
 ];
 
-/* Replace illustrative review cards with genuine approved feedback before publishing as testimonials. */
+/* SAMPLE REVIEW CONTENT: replace with genuine, approved feedback before presenting as real testimonials. */
 const reviewMarkup = studentReviews.map(([name,quote,stars]) => `
 <article class="student-review glass">
 <div class="review-card-top">
@@ -1198,4 +1269,4 @@ console.warn("LDU image could not load:",img.getAttribute("src"));
 </script>
 
 </body>
-   </html>
+</html>
